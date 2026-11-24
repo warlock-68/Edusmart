@@ -77,6 +77,13 @@ Common words you may see:
 - ngumu, inanishinda, imenishinda = it is hard, it is beating me
 - chem = chemistry
 - atomu = atom, asidi = acid, besi = base, mmenyuko = reaction, mchanganyiko = mixture, chumvi = salt, maji = water, hewa = air, umeme = electricity, mafuta = oil or fuel
+- rada= what about it
+- wagwan= okay
+- ganji = money
+- chuom = secret path
+- ngori = problem, shida = problem, tatizo = problem, changamoto = challenge
+- mode=Teacher
+-  siradi=i dont understand
 
 Examples:
 Student: "niaje bana, sielewi hii atomu ni nini"
