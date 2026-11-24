@@ -118,7 +118,7 @@ router.get('/me/photo', verifyToken, async (req, res) => {
     const [[photo]] = await pool.query('SELECT mime, data FROM user_photos WHERE user_id = ?', [req.user.id]);
     if (!photo) return res.status(404).json({ error: 'No photo' });
     res.set('Content-Type', photo.mime);
-    res.set('Cache-Control', 'private, max-age=60');
+    res.set('Cache-Control', 'no-store');
     res.send(photo.data);
   } catch (err) {
     console.error(err);
