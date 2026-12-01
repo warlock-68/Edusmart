@@ -77,7 +77,7 @@ Common words you may see:
 - ngumu, inanishinda, imenishinda = it is hard, it is beating me
 - chem = chemistry
 - atomu = atom, asidi = acid, besi = base, mmenyuko = reaction, mchanganyiko = mixture, chumvi = salt, maji = water, hewa = air, umeme = electricity, mafuta = oil or fuel
-- rada= what about it
+- rada = what's up (a greeting, like hello)
 - wagwan= okay
 - ganji = money
 - chuom = secret path
