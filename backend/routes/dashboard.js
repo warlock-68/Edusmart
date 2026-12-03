@@ -44,7 +44,20 @@ router.get('/overview', verifyToken, requireRole('tutor', 'admin'), async (req, 
       ORDER BY avg_percentage ASC
     `);
 
-    res.json({ downloads, topicEngagement, quizPerformance });
+    // Average time students spend on quizzes, per topic (only attempts that have a recorded time)
+    const [timeSpent] = await pool.query(`
+      SELECT curriculum_topics.topic, curriculum_topics.grade,
+             COUNT(*) AS attempts,
+             ROUND(AVG(quiz_attempts.time_spent_seconds)) AS avg_seconds
+      FROM quiz_attempts
+      JOIN quizzes ON quiz_attempts.quiz_id = quizzes.id
+      JOIN curriculum_topics ON quizzes.topic_id = curriculum_topics.id
+      WHERE quiz_attempts.time_spent_seconds IS NOT NULL
+      GROUP BY curriculum_topics.id
+      ORDER BY avg_seconds DESC
+    `);
+
+    res.json({ downloads, topicEngagement, quizPerformance, timeSpent });
   } catch (err) {
     console.error(err);
     res.status(500).json({ error: 'Server error' });

@@ -112,9 +112,11 @@ router.post('/:id/submit', verifyToken, async (req, res) => {
       };
     });
 
-    await pool.query(
-      'INSERT INTO quiz_attempts (quiz_id, student_id, score) VALUES (?, ?, ?)',
-      [quizId, req.user.id, score]
+        await pool.query(
+      `INSERT INTO quiz_attempts (quiz_id, student_id, score, time_spent_seconds)
+       SELECT ?, ?, ?, LEAST(TIMESTAMPDIFF(SECOND, created_at, NOW()), 3600)
+       FROM quizzes WHERE id = ?`,
+      [quizId, req.user.id, score, quizId]
     );
 
     res.json({ score, total: questions.length, review });

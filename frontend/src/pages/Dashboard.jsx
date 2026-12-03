@@ -22,19 +22,31 @@ function Dashboard() {
         <h2 className="text-2xl mb-6">Analytics Dashboard</h2>
 
         <BarChart
-  title="Questions Asked per Topic"
-  rows={data.topicEngagement
-    .filter((t) => Number(t.questions_asked) > 0)
-    .sort((a, b) => Number(b.questions_asked) - Number(a.questions_asked))
-    .map((t) => ({ label: `${t.grade}: ${t.topic}`, value: t.questions_asked }))}
-/>
-<BarChart
-  title="Average Quiz Score per Topic"
-  suffix="%"
-  max={100}
-  rows={data.quizPerformance.map((q) => ({ label: `${q.grade}: ${q.topic}`, value: q.avg_percentage }))}
-  colorFor={(v) => (v < 40 ? '#dc2626' : v < 60 ? '#f59e0b' : '#16a34a')}
-/>
+          title="Questions Asked per Topic"
+          rows={data.topicEngagement
+            .filter((t) => Number(t.questions_asked) > 0)
+            .sort((a, b) => Number(b.questions_asked) - Number(a.questions_asked))
+            .map((t) => ({ label: `${t.grade}: ${t.topic}`, value: t.questions_asked }))}
+        />
+        <BarChart
+          title="Average Quiz Score per Topic"
+          suffix="%"
+          max={100}
+          rows={data.quizPerformance.map((q) => ({ label: `${q.grade}: ${q.topic}`, value: q.avg_percentage }))}
+          colorFor={(v) => (v < 40 ? '#dc2626' : v < 60 ? '#f59e0b' : '#16a34a')}
+        />
+        {(data.timeSpent || []).length > 0 ? (
+          <BarChart
+            title="Average Time Spent per Quiz (minutes)"
+            suffix=" min"
+            rows={data.timeSpent.map((t) => ({
+              label: `${t.grade}: ${t.topic}`,
+              value: Math.round((Number(t.avg_seconds) / 60) * 10) / 10
+            }))}
+          />
+        ) : (
+          <p className="mb-8">No quiz time recorded yet. Time is measured from when a quiz is generated to when it is submitted.</p>
+        )}
 
         <h3 className="text-lg mb-3">Content Downloads</h3>
         {data.downloads.length === 0 ? <p className="mb-8">No downloads yet.</p> : (
@@ -71,7 +83,7 @@ function Dashboard() {
               <tr><th>Grade</th><th>Topic</th><th>Attempts</th><th>Avg Score</th></tr>
             </thead>
             <tbody>
-                            {data.quizPerformance.map((q, i) => {
+              {data.quizPerformance.map((q, i) => {
                 const avg = Number(q.avg_percentage);
                 return (
                   <tr key={i}>
@@ -90,4 +102,4 @@ function Dashboard() {
   );
 }
 
-export default Dashboard;                                         
+export default Dashboard;
